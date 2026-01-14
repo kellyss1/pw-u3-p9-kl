@@ -1,30 +1,41 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
-  </div>
-  <HelloWorld msg="Vite + Vue" />
+  <nav>
+    <router-link to="/">Inicio</router-link>
+    <router-link to="/about">Acerca de</router-link>
+    <router-link :to="`/Hola-Mundo/${idEdstudiante}`">Hola Mundo</router-link>
+    <router-link to="/PreguntaView">Pregunta</router-link>
+    <router-link to="/PokemonView">Pokemon</router-link>
+  </nav>
+  <input type="text" v-model="idEdstudiante">
+  <router-view />
 </template>
 
+<script>
+export default {
+  name: 'App',
+  data() {
+    return {
+      idEdstudiante: null,
+    };
+  }
+};
+</script>
+
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+nav {
+  text-align: center;
+  padding: 1rem;
+  border-bottom: 1px solid #ccc;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+
+nav a {
+  margin-right: 1rem;
+  text-decoration: none;
+  color: #42b883;
+  font-weight: bold;
 }
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+
+nav a:hover {
+  color: #35495e;
 }
 </style>
